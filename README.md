@@ -36,7 +36,9 @@ mode, and **Ctrl K** searches them all (see [docs/USER_GUIDE.md](docs/USER_GUIDE
 
 ## Video walkthrough
 
-![DepthWizard walkthrough: Mumbai high-rises in 3D, landslide-prone slopes in Shimla, a flood in Canoas](docs/video/depthwizard_walkthrough.gif)
+[![DepthWizard walkthrough: Mumbai high-rises in 3D, landslide-prone slopes in Shimla, a flood in Canoas. Click to play the full video](docs/video/depthwizard_walkthrough.gif)](docs/video/depthwizard_walkthrough.mp4)
+
+*Click the preview to open the full video.*
 
 **Full tour of the app with captions (1 min 24 s): [docs/video/depthwizard_walkthrough.mp4](docs/video/depthwizard_walkthrough.mp4).**
 It is a real recording of every page, on the scenes of the hosted demo:
