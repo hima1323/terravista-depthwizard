@@ -255,8 +255,17 @@ stubbed, no PyTorch needed); `node demo/glass_tools_test.js <dir>` drives every 
 | POST | `/api/gnss?name=&datum=ellipsoid\|egm96\|egm2008[&source=field]` | CSV / GPX (body) or field points → image position + height (EGM2008) |
 | GET | `/api/export?name=&fmt=geojson\|cityjson` | building footprints / LOD1 solids |
 | GET | `/field` | the phone field page |
+| GET | `/healthz` | `{"ok": true, "scenes": n}`, for uptime and keep-alive pings |
 
-`python app.py --lan` also listens on the local network (for the field page); `--port` changes the port.
+Server options:
+
+| Option | Default | Effect |
+|---|---|---|
+| `--port` / `PORT` | 8000 | port to listen on |
+| `--host` / `DW_HOST` | 127.0.0.1 | address to listen on; `0.0.0.0` for hosting |
+| `--lan` | off | listen on the local network too (for the field page) |
+| `DW_WEIGHTS` | `pretrain/RS3DAda_vitl_DPT_height.pth` | the model to load (e.g. a distilled student) |
+| `KEEPALIVE_URL` | unset | the app's public URL; when set, the app requests its own `/healthz` every 5 minutes |
 
 ## 7. Accuracy: how it is measured (protocol v2)
 
@@ -294,8 +303,35 @@ The headline numbers are in the [README](../README.md#accuracy), and every claim
 
 The ATL / ARG reproduction rules out DepthWizard's tiling as the cause.
 
+## 8. Hosted demo (demo mode)
+
+The live demo (<https://terravista-depthwizard.onrender.com>) runs `app.py` without PyTorch or model weights:
+- **Lazy model imports.** `infer_height.py` imports torch and the model code only inside `load_model` / `predict`, so the
+  server starts with the five packages of `requirements-demo.txt` and serves every scene that already has results in
+  `demo/results/`.
+- **Uploads in demo mode.** The worker catches the missing model (`ImportError` / `OSError`) and marks the job as an
+  error with a message that processing needs the full install, instead of stopping.
+- **Missing browser grids are rebuilt** from the committed GeoTIFFs at start-up (e.g. `<scene>_dtm.f32` from
+  `<scene>_dtm.tif`).
+- **Render:** `render.yaml` (free web service) installs `requirements-demo.txt`, starts `replit_start.sh` (serves on
+  `0.0.0.0:$PORT`), checks `/healthz`, and sets `KEEPALIVE_URL=$RENDER_EXTERNAL_URL`. Every push to `main` redeploys.
+- **Keep-alive.** Free Render services sleep after 15 idle minutes. The app's own 5-minute ping and the GitHub Actions
+  workflow `.github/workflows/keepalive.yml` (`$DEMO_URL/healthz` every 5 minutes) keep it awake.
+- **Scenes** are committed with `git add -f` (the demo folders are git-ignored); see README step 10.
+
+## 9. Training and evaluation
+
+The full order (dataset download → training → evaluation → scenes → app → hosting → video) with commands is in the
+README: [Step-by-step: from the dataset to the running app](../README.md#step-by-step-from-the-dataset-to-the-running-app).
+- **Training on a free GPU:** [GPU_TRAINING.md](GPU_TRAINING.md).
+- **The upstream training and inference scripts:** [SynRS3D/README.md](../SynRS3D/README.md).
+- **Paths:** the launchers `RS3DAda.sh`, `sourceonly.sh` and `evaluation.sh` read datasets from `SynRS3D/data/`
+  (`DATA_DIR`), write checkpoints to `SynRS3D/snapshot_*` (`SNAPSHOT_DIR`), and pass extra flags through to the
+  Python scripts.
+
 ## Manual installation
 
+Full step-by-step guide, including training: [README](../README.md#step-by-step-from-the-dataset-to-the-running-app).
 Linux, macOS, or Windows without the installer, using Python 3.10+:
 ```
 cd SynRS3D

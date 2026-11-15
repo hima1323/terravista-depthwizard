@@ -6,6 +6,14 @@ a surface model you can download (DSM, as a GeoTIFF) and a 3D scene you can fly 
 - **PNG / JPG** images give **relative** heights: height above the local ground, with no real-world level.
 - **GeoTIFF** images give **absolute** heights in metres above mean sea level.
 
+**Try it without installing:** <https://terravista-depthwizard.onrender.com> has 10 processed scenes, from Indian
+cities and a Himalayan valley to a Brazilian flood zone. The online demo can't process new uploads; install the app
+for that (below). If the site was idle, the first visit can take about a minute to load.
+
+**Watch first:** a captioned tour of every page,
+[depthwizard_walkthrough.mp4](video/depthwizard_walkthrough.mp4) (1 min 24 s), and the Teesta flood case study,
+[depthwizard_demo.mp4](video/depthwizard_demo.mp4) (2 min).
+
 ## 1. Install and start (Windows)
 
 | Step | What to do |

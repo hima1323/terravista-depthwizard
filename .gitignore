@@ -33,3 +33,4 @@ ds-bundle/
 # app screenshots for the report show Esri / Maxar imagery, same terms as the pack
 test/
 
+SynRS3D/eval_results/

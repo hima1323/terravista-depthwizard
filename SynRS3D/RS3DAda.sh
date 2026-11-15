@@ -1,4 +1,6 @@
 #!/bin/bash
+# Run from SynRS3D/. DATA_DIR (default ./data) holds the datasets; extra flags are passed through.
+cd "$(dirname "$0")"
 train_set=('grid_g05_mid_v2' 'grid_g005_mid_v2' 'terrain_g05_low_v1' 'terrain_g005_low_v1' 'grid_g05_mid_v1' 'grid_g005_mid_v1' 'terrain_g05_mid_v1' 'terrain_g005_mid_v1' 'grid_g05_low_v1' 'grid_g005_low_v1' 'grid_g05_high_v1' 'grid_g005_high_v1' 'terrain_g05_high_v1' 'terrain_g005_high_v1' 'terrain_g1_low_v1' 'terrain_g1_mid_v1' 'terrain_g1_high_v1')
 test_set=('DFC18' 'DFC19_JAX' 'DFC19_OMA' 'geonrw_rural' 'geonrw_urban' 'OGC_ARG' 'OGC_ATL')
 
@@ -19,7 +21,8 @@ python train_dpt_RS3DAda.py \
 --PDA_blend_ratio 0.8 1.0 \
 --PDA_type standard \
 --tgt_datasets ${test_set[*]} \
---snapshot_dir /path/to/your/project/SynRS3D/snapshot_rs3dada \
+--root_dir "${DATA_DIR:-$PWD/data}/" \
+--snapshot_dir "${SNAPSHOT_DIR:-$PWD/snapshot_rs3dada}" \
 --images_file ${images_file[*]} \
 --batch_size 1 \
 --learning_rate 1e-6 \
@@ -48,6 +51,6 @@ python train_dpt_RS3DAda.py \
 --use_ground_mask \
 --decoder_lr_weight 10 \
 --max_da_images 200 \
---lambda_dsms 0.8
+--lambda_dsms 0.8 "$@"
 #optional
 #--eval_oem
