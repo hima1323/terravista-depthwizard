@@ -1,4 +1,6 @@
 #!/bin/bash
+# Run from SynRS3D/. DATA_DIR (default ./data) holds the datasets; extra flags are passed through.
+cd "$(dirname "$0")"
 train_set=('grid_g05_mid_v2' 'grid_g005_mid_v2' 'terrain_g05_low_v1' 'terrain_g005_low_v1' 'grid_g05_mid_v1' 'grid_g005_mid_v1' 'terrain_g05_mid_v1' 'terrain_g005_mid_v1' 'grid_g05_low_v1' 'grid_g005_low_v1' 'grid_g05_high_v1' 'grid_g005_high_v1' 'terrain_g05_high_v1' 'terrain_g005_high_v1' 'terrain_g1_low_v1' 'terrain_g1_mid_v1' 'terrain_g1_high_v1')
 test_set=('DFC18' 'DFC19_JAX' 'DFC19_OMA' 'geonrw_rural' 'geonrw_urban' 'OGC_ARG' 'OGC_ATL')
 
@@ -12,7 +14,8 @@ python train_dpt_sourceonly.py \
 --crop_size 392 \
 --encoder vitl \
 --decoder DPT \
---snapshot_dir /path/to/your/project/SynRS3D/snapshot_src_only \
+--root_dir "${DATA_DIR:-$PWD/data}/" \
+--snapshot_dir "${SNAPSHOT_DIR:-$PWD/snapshot_src_only}" \
 --images_file ${images_file[*]} \
 --batch_size 1 \
 --learning_rate 1e-6 \
@@ -27,6 +30,6 @@ python train_dpt_sourceonly.py \
 --shuffle \
 --only_save_best \
 --decoder_lr_weight 10 \
---lambda_dsms 1.0
+--lambda_dsms 1.0 "$@"
 #optional
 #--eval_oem
